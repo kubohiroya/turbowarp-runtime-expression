@@ -392,6 +392,10 @@ var ConditionEvaluator = class {
 	evaluate(expression, resolveVariable) {
 		return Boolean(evaluateConditionExpression(this.parse(expression), resolveVariable));
 	}
+	/** Evaluate with the same grammar and cache, keeping the result instead of coercing it to a boolean. */
+	evaluateValue(expression, resolveVariable) {
+		return evaluateConditionExpression(this.parse(expression), resolveVariable);
+	}
 };
 //#endregion
 //#region src/composition.ts
@@ -434,14 +438,22 @@ function snapshotVariables(variables) {
 }
 function createRuntimeExpressionComposition() {
 	const evaluator = new ConditionEvaluator();
+	function resolver(variables) {
+		const snapshot = snapshotVariables(variables);
+		return (name) => {
+			if (!Object.hasOwn(snapshot, name)) throw new RuntimeExpressionCompositionError("RUNTIME_EXPRESSION_UNKNOWN_VARIABLE", `Runtime variable ${JSON.stringify(name)} is not defined.`, name);
+			return snapshot[name];
+		};
+	}
 	return Object.freeze({
 		validateConditionSyntax,
 		evaluateCondition(expression, variables) {
-			const snapshot = snapshotVariables(variables);
-			return evaluator.evaluate(expression, (name) => {
-				if (!Object.hasOwn(snapshot, name)) throw new RuntimeExpressionCompositionError("RUNTIME_EXPRESSION_UNKNOWN_VARIABLE", `Runtime variable ${JSON.stringify(name)} is not defined.`, name);
-				return snapshot[name];
-			});
+			return evaluator.evaluate(expression, resolver(variables));
+		},
+		evaluateValue(expression, variables) {
+			const value = evaluator.evaluateValue(expression, resolver(variables));
+			if (typeof value === "string" || typeof value === "boolean" || typeof value === "number" && Number.isFinite(value)) return value;
+			throw new RuntimeExpressionCompositionError("RUNTIME_EXPRESSION_INVALID_RESULT", "Runtime expression must evaluate to a string, finite number, or boolean.");
 		},
 		releaseAll() {
 			evaluator.clearCache();

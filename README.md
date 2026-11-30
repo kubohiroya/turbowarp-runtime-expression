@@ -96,6 +96,10 @@ The variables argument must be a plain object whose own enumerable data properti
 contain only strings, finite numbers, or booleans. Inherited and unknown variables
 are not resolved. An unknown variable that is actually evaluated throws a
 `RuntimeExpressionCompositionError`; normal logical short-circuiting still applies.
+`evaluateValue(expression, variables)` evaluates the same grammar to a value instead of
+a Boolean, such as `score + 1` or `"Hello, " + name`. The result must be a string, a
+finite number, or a boolean; any other result (`null`, `undefined`, `NaN`, an infinity)
+throws a `RuntimeExpressionCompositionError` with `RUNTIME_EXPRESSION_INVALID_RESULT`.
 `releaseAll()` clears the bounded parsed-expression cache and the composition remains
 reusable. Importing this entry point does not read `Scratch`, the DOM, network,
 storage, or Temporary Variables.
