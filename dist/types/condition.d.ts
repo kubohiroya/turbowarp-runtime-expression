@@ -68,5 +68,7 @@ export declare class ConditionEvaluator {
     clearCache(): void;
     parse(expression: string): ConditionExpression;
     evaluate(expression: string, resolveVariable: RuntimeVariableResolver): boolean;
+    /** Evaluate with the same grammar and cache, keeping the result instead of coercing it to a boolean. */
+    evaluateValue(expression: string, resolveVariable: RuntimeVariableResolver): unknown;
 }
 export {};

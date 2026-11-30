@@ -517,4 +517,9 @@ export class ConditionEvaluator {
   evaluate(expression: string, resolveVariable: RuntimeVariableResolver): boolean {
     return Boolean(evaluateConditionExpression(this.parse(expression), resolveVariable));
   }
+
+  /** Evaluate with the same grammar and cache, keeping the result instead of coercing it to a boolean. */
+  evaluateValue(expression: string, resolveVariable: RuntimeVariableResolver): unknown {
+    return evaluateConditionExpression(this.parse(expression), resolveVariable);
+  }
 }

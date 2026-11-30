@@ -729,6 +729,10 @@ var ConditionEvaluator = class {
 	evaluate(expression, resolveVariable) {
 		return Boolean(evaluateConditionExpression(this.parse(expression), resolveVariable));
 	}
+	/** Evaluate with the same grammar and cache, keeping the result instead of coercing it to a boolean. */
+	evaluateValue(expression, resolveVariable) {
+		return evaluateConditionExpression(this.parse(expression), resolveVariable);
+	}
 };
 //#endregion
 //#region src/runtime-variables.ts

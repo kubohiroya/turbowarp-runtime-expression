@@ -61,6 +61,33 @@ describe('Runtime Expression composition API', () => {
       .toBe(false);
   });
 
+  it('evaluates an expression to a string, finite number, or boolean value', () => {
+    const composition = createRuntimeExpressionComposition();
+    const variables = {score: 10, name: 'Taro', ready: true};
+    expect(composition.evaluateValue('score + 1', variables)).toBe(11);
+    expect(composition.evaluateValue('(score - 4) * 2 % 5', variables)).toBe(2);
+    expect(composition.evaluateValue('"Hello, " + name', variables)).toBe('Hello, Taro');
+    expect(composition.evaluateValue('!ready', variables)).toBe(false);
+    expect(composition.evaluateValue('score >= 10 && ready', variables)).toBe(true);
+    // The same expression reads the current snapshot each time.
+    expect(composition.evaluateValue('score + 1', {score: 2})).toBe(3);
+  });
+
+  it('rejects a value result outside the variable value types', () => {
+    const composition = createRuntimeExpressionComposition();
+    for (const expression of ['null', 'undefined', 'score / 0', '0 / 0', 'false || null']) {
+      expect(() => composition.evaluateValue(expression, {score: 1}), expression)
+        .toThrowError(expect.objectContaining({
+          name: 'RuntimeExpressionCompositionError',
+          code: 'RUNTIME_EXPRESSION_INVALID_RESULT'
+        }));
+    }
+    expect(() => composition.evaluateValue('missing + 1', {}))
+      .toThrowError(expect.objectContaining({code: 'RUNTIME_EXPRESSION_UNKNOWN_VARIABLE'}));
+    expect(() => composition.evaluateValue('score +', {score: 1}))
+      .toThrowError(expect.objectContaining({name: 'ConditionSyntaxError'}));
+  });
+
   it('keeps short-circuit evaluation while diagnosing a referenced unknown variable', () => {
     const composition = createRuntimeExpressionComposition();
     expect(composition.evaluateCondition('false && missing', {})).toBe(false);

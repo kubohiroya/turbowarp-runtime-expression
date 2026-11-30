@@ -97,6 +97,10 @@ expressions.releaseAll();
 変数の引数は、自身のenumerableなdata propertyが文字列・有限の数値・真偽値だけからなるplain objectで
 なければなりません。継承されたプロパティや未知の変数は解決しません。実際に評価された未知の変数は
 `RuntimeExpressionCompositionError`を投げます。論理演算の短絡評価は通常どおり働きます。
+`evaluateValue(expression, variables)`は、同じ文法の式を真偽値ではなく値として評価します
+（`score + 1`、`"Hello, " + name`など）。結果は文字列・有限の数値・真偽値のいずれかでなければならず、
+それ以外（`null`、`undefined`、`NaN`、無限大）は`RUNTIME_EXPRESSION_INVALID_RESULT`の
+`RuntimeExpressionCompositionError`を投げます。
 `releaseAll()`は上限付きのパース済み式cacheを消去し、compositionはそのまま再利用できます。この
 entry pointをimportしても、`Scratch`、DOM、ネットワーク、ストレージ、Temporary Variablesを読みません。
 

@@ -13,7 +13,8 @@ export type RuntimeExpressionCompositionErrorCode =
   | 'RUNTIME_EXPRESSION_INVALID_VARIABLE_MAP'
   | 'RUNTIME_EXPRESSION_INVALID_VARIABLE_PROPERTY'
   | 'RUNTIME_EXPRESSION_INVALID_VARIABLE_VALUE'
-  | 'RUNTIME_EXPRESSION_UNKNOWN_VARIABLE';
+  | 'RUNTIME_EXPRESSION_UNKNOWN_VARIABLE'
+  | 'RUNTIME_EXPRESSION_INVALID_RESULT';
 
 export class RuntimeExpressionCompositionError extends Error {
   constructor(
@@ -32,6 +33,15 @@ export interface RuntimeExpressionComposition {
     expression: string,
     variables: RuntimeExpressionVariables
   ): boolean;
+  /**
+   * Evaluate an expression of the same grammar to a value. The result is a string, a finite
+   * number, or a boolean; any other result (null, undefined, NaN, an infinity) throws
+   * `RUNTIME_EXPRESSION_INVALID_RESULT`.
+   */
+  evaluateValue(
+    expression: string,
+    variables: RuntimeExpressionVariables
+  ): RuntimeExpressionVariableValue;
   releaseAll(): void;
 }
 
@@ -115,20 +125,38 @@ function snapshotVariables(
 export function createRuntimeExpressionComposition(): RuntimeExpressionComposition {
   const evaluator = new ConditionEvaluator();
 
+  function resolver(variables: RuntimeExpressionVariables) {
+    const snapshot = snapshotVariables(variables);
+    return (name: string) => {
+      if (!Object.hasOwn(snapshot, name)) {
+        throw new RuntimeExpressionCompositionError(
+          'RUNTIME_EXPRESSION_UNKNOWN_VARIABLE',
+          `Runtime variable ${JSON.stringify(name)} is not defined.`,
+          name
+        );
+      }
+      return snapshot[name];
+    };
+  }
+
   const composition: RuntimeExpressionComposition = {
     validateConditionSyntax,
     evaluateCondition(expression, variables) {
-      const snapshot = snapshotVariables(variables);
-      return evaluator.evaluate(expression, (name) => {
-        if (!Object.hasOwn(snapshot, name)) {
-          throw new RuntimeExpressionCompositionError(
-            'RUNTIME_EXPRESSION_UNKNOWN_VARIABLE',
-            `Runtime variable ${JSON.stringify(name)} is not defined.`,
-            name
-          );
-        }
-        return snapshot[name];
-      });
+      return evaluator.evaluate(expression, resolver(variables));
+    },
+    evaluateValue(expression, variables) {
+      const value = evaluator.evaluateValue(expression, resolver(variables));
+      if (
+        typeof value === 'string' ||
+        typeof value === 'boolean' ||
+        (typeof value === 'number' && Number.isFinite(value))
+      ) {
+        return value;
+      }
+      throw new RuntimeExpressionCompositionError(
+        'RUNTIME_EXPRESSION_INVALID_RESULT',
+        'Runtime expression must evaluate to a string, finite number, or boolean.'
+      );
     },
     releaseAll() {
       evaluator.clearCache();
