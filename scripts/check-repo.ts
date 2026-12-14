@@ -114,7 +114,7 @@ function checkPackageMetadata() {
   if (packageMetadata.homepage !== 'https://kubohiroya.github.io/turbowarp-runtime-expression/') {
     errors.push('package.json homepage must point to the Pages user guide');
   }
-  if (packageMetadata.engines?.node !== '>=24') errors.push('package.json engines.node must be >=24');
+  if (packageMetadata.engines?.node !== '^22.18.0 || >=24') errors.push('package.json engines.node must be ^22.18.0 || >=24');
   if (packageMetadata.packageManager !== 'pnpm@11.28.8') {
     errors.push('package.json packageManager must pin pnpm@11.28.8');
   }
