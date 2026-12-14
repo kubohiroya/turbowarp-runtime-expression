@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.13.2 - 2026-12-14
+
+- Node.js 22.18.0 以降で使えるようにした（`engines.node` を `^22.18.0 || >=24` に広げ、CI に Node.js 22.18.0 のジョブを追加）。API と実行時の動作は変わらない。切り戻しは `@kubohiroya/turbowarp-runtime-expression@0.13.1` に固定。
+
 ## 0.13.1 - 2026-12-14
 
 - README に書かれていなかった機能を文書に追記（kubohiroya/turbowarp-plus-packages#201）。コードの変更はない。切り戻しは `@kubohiroya/turbowarp-runtime-expression@0.13.0` に固定。
