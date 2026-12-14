@@ -126,6 +126,19 @@ vars["current state"] === "ready" && vars["得点"] >= 10
 nextScene === undefined
 ```
 
+## 評価せずに構文だけ調べる
+
+`validate condition syntax [EXPRESSION]`（opcode `validateConditionSyntax`）は、パレットには出ない隠しのレポーターブロックです。すでにこのブロックを含む作品で使うか、opcodeで呼びます。式を解析するだけで、実行時変数は読まず、何も実行しません。結果はJSON文字列で返ります。
+
+```json
+{"ok":true}
+{"ok":false,"code":"CONDITION_SYNTAX_ERROR","position":8,"message":"Expected a literal, variable, or parenthesized expression at position 8."}
+```
+
+`position` は解析が止まった位置です。Composition APIには同じ検査が `expressions.validateConditionSyntax(expression)` としてあり、文字列ではなくオブジェクトを返します。watcherを登録する前に、誤った式をはじくときに使います。
+
+`RuntimeExpressionCompositionError.code` は `RUNTIME_EXPRESSION_INVALID_VARIABLE_MAP`・`RUNTIME_EXPRESSION_INVALID_VARIABLE_PROPERTY`・`RUNTIME_EXPRESSION_INVALID_VARIABLE_VALUE`・`RUNTIME_EXPRESSION_UNKNOWN_VARIABLE`・`RUNTIME_EXPRESSION_INVALID_RESULT` のいずれかです。対象の変数がある場合は `variableName` にその名前が入ります。
+
 ## 結果が変わったときにブロードキャストする
 
 watcherは5つの値で登録します。

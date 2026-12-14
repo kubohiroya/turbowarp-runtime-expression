@@ -126,6 +126,19 @@ A missing runtime variable evaluates as `undefined`, so you can check for it exp
 nextScene === undefined
 ```
 
+## Check syntax without evaluating
+
+The block `validate condition syntax [EXPRESSION]` (opcode `validateConditionSyntax`) is a reporter hidden from the palette; drag it from a project that already contains it, or call it by opcode. It parses the expression without reading any runtime variable or running anything, and reports JSON text:
+
+```json
+{"ok":true}
+{"ok":false,"code":"CONDITION_SYNTAX_ERROR","position":8,"message":"Expected a literal, variable, or parenthesized expression at position 8."}
+```
+
+`position` is where the parser stopped. The composition API offers the same check as `expressions.validateConditionSyntax(expression)`, which returns the object instead of text. Use it to reject a bad expression before registering a watcher.
+
+`RuntimeExpressionCompositionError.code` is one of `RUNTIME_EXPRESSION_INVALID_VARIABLE_MAP`, `RUNTIME_EXPRESSION_INVALID_VARIABLE_PROPERTY`, `RUNTIME_EXPRESSION_INVALID_VARIABLE_VALUE`, `RUNTIME_EXPRESSION_UNKNOWN_VARIABLE` or `RUNTIME_EXPRESSION_INVALID_RESULT`; `variableName` names the variable involved when there is one.
+
 ## Broadcast when the result changes
 
 Register a watcher with five values:
