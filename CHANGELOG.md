@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.13.1 - 2026-12-14
+
+- README に書かれていなかった機能を文書に追記（kubohiroya/turbowarp-plus-packages#201）。コードの変更はない。切り戻しは `@kubohiroya/turbowarp-runtime-expression@0.13.0` に固定。
+
 ## 0.13.0 - 2026-12-01
 
 - Composition API に、式を真偽値ではなく値として評価する `evaluateValue(expression, variables)` を追加（#64）。結果は文字列・有限の数値・真偽値に限り、それ以外は `RUNTIME_EXPRESSION_INVALID_RESULT` を投げる。`evaluateCondition` の挙動は変わらない。切り戻しは `@kubohiroya/turbowarp-runtime-expression@0.12.0` に固定。
