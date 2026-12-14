@@ -10,7 +10,7 @@ import {
 import {readRuntimeVariable, requireRuntimeVariables} from './runtime-variables.js';
 
 export const EXTENSION_ID = extensionConfig.id;
-export const EXTENSION_VERSION = '0.13.1';
+export const EXTENSION_VERSION = '0.13.2';
 export const DOCS_URI = extensionConfig.docsURI;
 export const BLOCK_ICON_URI = extensionConfig.blockIconURI;
 
