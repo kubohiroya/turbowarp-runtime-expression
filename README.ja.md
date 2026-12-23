@@ -15,9 +15,9 @@
 
 ## 実行できるサンプル
 
-[**TurboWarp Editorでデモを開く**](https://turbowarp.org/editor?project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-runtime-expression%2Fsamples%2Fcondition-score-gate.sb3) · [SB3をダウンロード](https://kubohiroya.github.io/turbowarp-runtime-expression/samples/condition-score-gate.sb3)
+[**TurboWarp Plus Editorでデモを開く**](https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-runtime-expression%2Fsamples%2Fcondition-score-gate.sb3) · [SB3をダウンロード](https://kubohiroya.github.io/turbowarp-runtime-expression/samples/condition-score-gate.sb3)
 
-**Run without sandbox**を選んで**Allow**し、緑の旗を押します。
+緑の旗を押します。
 点数を変え、`validateConditionSyntax`と`runtimeCondition`による合格判定を表示。サンプルの元データと期待結果は[`samples/README.md`](samples/README.md)に記載しています。
 
 実行時変数の評価に必要な公式**Temporary Variables**拡張もプロジェクトから読み込みます。インターネット接続が必要です。
