@@ -14,14 +14,31 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:image:alt" content="ランタイム変数が条件式を通り、trueとfalseの状態へ分かれる図">
     <link rel="canonical" href="https://kubohiroya.github.io/turbowarp-runtime-expression/ja/">
-    <link rel="alternate" hreflang="en" href="https://kubohiroya.github.io/turbowarp-runtime-expression/">
-    <link rel="alternate" hreflang="ja" href="https://kubohiroya.github.io/turbowarp-runtime-expression/ja/">
     <link rel="alternate" hreflang="x-default" href="https://kubohiroya.github.io/turbowarp-runtime-expression/">
     <link rel="stylesheet" href="../assets/site.css">
     <title>Runtime Expression — 利用ガイド</title>
-  </head>
+    <link rel="alternate" hreflang="en" href="https://kubohiroya.github.io/turbowarp-runtime-expression/">
+  <link rel="alternate" hreflang="ja" href="https://kubohiroya.github.io/turbowarp-runtime-expression/ja/">
+  <link rel="stylesheet" href="../assets/package-overview.css">
+</head>
   <body>
     <a class="skip-link" href="#content">本文へ移動</a>
+<section class="package-overview" data-package-overview aria-labelledby="overview-purpose">
+  <div class="overview-panel">
+    <p class="overview-name">Runtime Expression</p>
+    <h2 class="overview-purpose" id="overview-purpose">変数の値で条件を判定</h2>
+    <div class="overview-example" role="img" aria-label="得点が10以上かを判定すると、9点では偽、10点では真になります。">
+      <span class="overview-value">得点 10</span>
+      <span aria-hidden="true">→</span>
+      <span class="overview-value overview-result">真</span>
+    </div>
+  </div>
+</section>
+<div class="package-overview-guide">
+  <p>得点が10以上かを判定すると、9点では偽、10点では真になります。</p>
+  <p><a href="https://kubohiroya.github.io/turbowarp-plus-editor/editor.html?lang=ja&amp;project_url=https%3A%2F%2Fkubohiroya.github.io%2Fturbowarp-runtime-expression%2Fsamples%2Fcondition-score-gate.sb3">エディターで試す</a> · <a href="https://github.com/kubohiroya/turbowarp-runtime-expression/blob/main/README.ja.md">使い方と利用条件</a></p>
+</div>
+
     <header class="site-header">
       <div class="header-inner">
         <a class="brand" href="./" aria-label="Runtime Expression 日本語ガイドの先頭">
@@ -457,7 +474,6 @@ expressions.releaseAll();</code></pre>
     </footer>
   <!-- The shared TurboWarp Plus header. It inserts itself at the top of the
        page in a shadow root, so it cannot disturb the styles below. -->
-  <script type="module"
-          src="https://kubohiroya.github.io/turbowarp-plus-site-header/dist/auto.js"></script>
+  <script type="module" src="https://cdn.jsdelivr.net/npm/@kubohiroya/turbowarp-plus-site-header@0.2.1/dist/auto.js"></script>
   </body>
 </html>
