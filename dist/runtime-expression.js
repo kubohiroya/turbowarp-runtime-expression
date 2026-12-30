@@ -3,6 +3,9 @@
 // Description: Safely evaluate JavaScript-like conditions over Temporary Variables runtime variables.
 // By: Hiroya Kubo
 // License: MPL-2.0
+// Version: 0.13.3
+// Package: @kubohiroya/turbowarp-runtime-expression
+// Repository: https://github.com/kubohiroya/turbowarp-runtime-expression
 
 (function (Scratch) {
   'use strict';
