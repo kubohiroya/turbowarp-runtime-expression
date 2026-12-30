@@ -1,0 +1,63 @@
+{
+  "formatVersion": 1,
+  "id": "kubohiroyaruntimeexpression",
+  "blocks": [
+    {
+      "opcode": "registerConditionalBroadcast",
+      "blockType": "COMMAND",
+      "arguments": [
+        {
+          "id": "CONDITION",
+          "type": "STRING"
+        },
+        {
+          "id": "ID",
+          "type": "STRING"
+        },
+        {
+          "id": "MESSAGE_ON_FALSE",
+          "type": "STRING"
+        },
+        {
+          "id": "MESSAGE_ON_TRUE",
+          "type": "STRING"
+        },
+        {
+          "id": "TIMEOUT",
+          "type": "NUMBER"
+        }
+      ]
+    },
+    {
+      "opcode": "runtimeCondition",
+      "blockType": "BOOLEAN",
+      "arguments": [
+        {
+          "id": "EXPRESSION",
+          "type": "STRING"
+        }
+      ]
+    },
+    {
+      "opcode": "unregisterConditionalBroadcast",
+      "blockType": "COMMAND",
+      "arguments": [
+        {
+          "id": "ID",
+          "type": "STRING"
+        }
+      ]
+    },
+    {
+      "opcode": "validateConditionSyntax",
+      "blockType": "REPORTER",
+      "arguments": [
+        {
+          "id": "EXPRESSION",
+          "type": "STRING"
+        }
+      ]
+    }
+  ],
+  "menus": []
+}

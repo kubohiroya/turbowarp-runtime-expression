@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.13.3 - 2026-12-30
+
+- エディターが作品の拡張の版を更新するときに照合する `dist/extension-package.json` と `dist/extension-manifest.json` を配布物に追加。API と実行時の動作は変わらない。切り戻しは `@kubohiroya/turbowarp-runtime-expression@0.13.2` に固定。
+
 ## 0.13.2 - 2026-12-14
 
 - Node.js 22.18.0 以降で使えるようにした（`engines.node` を `^22.18.0 || >=24` に広げ、CI に Node.js 22.18.0 のジョブを追加）。API と実行時の動作は変わらない。切り戻しは `@kubohiroya/turbowarp-runtime-expression@0.13.1` に固定。
