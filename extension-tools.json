@@ -1,0 +1,9 @@
+{
+  "samples": {
+    "extensionOrder": "dependencies-first"
+  },
+  "readme": {
+    "featureFlags": true,
+    "hiddenBlocks": "omit"
+  }
+}
