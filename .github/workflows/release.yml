@@ -116,7 +116,10 @@ jobs:
       - name: Archive distribution files
         run: |
           mkdir -p release
-          zip -r release/runtime-expression-dist.zip dist
+          # The archive records file times. Fix them, so that every run for one commit attaches the same bytes.
+          # Sort the names too: zip -r follows the order of the file system.
+          find dist -type f -exec env TZ=UTC touch -t 198001010000.00 {} +
+          find dist -type f | LC_ALL=C sort | TZ=UTC zip -X release/runtime-expression-dist.zip -@
       - name: Attach to the GitHub Release
         # An attachment that already exists must be byte-identical: a release driver may have
         # uploaded its locally verified archive first, and a differing CI build stops here,
