@@ -115,8 +115,8 @@ function checkPackageMetadata() {
     errors.push('package.json homepage must point to the Pages user guide');
   }
   if (packageMetadata.engines?.node !== '^22.18.0 || >=24') errors.push('package.json engines.node must be ^22.18.0 || >=24');
-  if (packageMetadata.packageManager !== 'pnpm@11.28.8') {
-    errors.push('package.json packageManager must pin pnpm@11.28.8');
+  if (packageMetadata.packageManager !== 'pnpm@12.31.0') {
+    errors.push('package.json packageManager must pin pnpm@12.31.0');
   }
   if (packageMetadata.devDependencies?.['@kubohiroya/vite-plugin-turbowarp-extension'] !== '^1.1.0') {
     errors.push('package.json must depend on @kubohiroya/vite-plugin-turbowarp-extension ^1.1.0');
