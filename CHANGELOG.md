@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.13.4 - 2027-01-02
+
+- 別の作品を開いたとき、ブロックの編集画面を登録し直せなくても、作品の読み込みを止めないようにした。切り戻しは `@kubohiroya/turbowarp-runtime-expression@0.13.3` に固定。
+
 ## 0.13.3 - 2026-12-30
 
 - エディターが作品の拡張の版を更新するときに照合する `dist/extension-package.json` と `dist/extension-manifest.json` を配布物に追加。API と実行時の動作は変わらない。切り戻しは `@kubohiroya/turbowarp-runtime-expression@0.13.2` に固定。
