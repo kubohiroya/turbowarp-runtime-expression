@@ -72,7 +72,7 @@
     "typescript": "^5.9.3",
     "vite": "^8.2.2",
     "vitest": "^4.1.10",
-    "@kubohiroya/turbowarp-extension-data-editor": "^0.11.5"
+    "@kubohiroya/turbowarp-extension-data-editor": "^0.13.8"
   },
   "keywords": [
     "turbowarp",
