@@ -56,7 +56,7 @@
     "docs": "turbowarp-extension-tools readme build",
     "docs:check": "turbowarp-extension-tools readme check",
     "check:dist": "pnpm run build && git diff --exit-code -- dist",
-    "repo:check": "node scripts/check-repo.ts",
+    "repo:check": "turbowarp-extension-tools repo check && node scripts/check-repo.ts",
     "pack:check": "npm pack --dry-run --ignore-scripts",
     "release:check": "npm publish --dry-run --access public",
     "check": "pnpm run typecheck && pnpm run test && pnpm run build && pnpm run types:composition:check && pnpm run docs:check && pnpm run check:dist && pnpm run repo:check && pnpm run pack:check && pnpm run samples:check",
@@ -67,7 +67,7 @@
   },
   "devDependencies": {
     "@kubohiroya/turbowarp-extension-manifest": "^0.11.0",
-    "@kubohiroya/turbowarp-extension-tools": "^0.1.2",
+    "@kubohiroya/turbowarp-extension-tools": "^0.3.0",
     "@kubohiroya/vite-plugin-turbowarp-extension": "^1.1.0",
     "@types/node": "^22.20.1",
     "typescript": "^5.9.3",
